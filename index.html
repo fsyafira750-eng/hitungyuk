@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HitungYuk! media belajar penjumlahan dan pengurangan dasar untuk anak SD.">
+  <title>HitungYuk! - Belajar Berhitung Interaktif</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html,body{min-height:100%;margin:0}
+    body{padding:0;background:#e9edf3;overflow-x:hidden}
+    .halaman{display:none;width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;overflow:visible;background:#f4f7fb}
+    .halaman.aktif-halaman{display:flex;flex-direction:column}
+    .halaman>main{width:min(1100px,100%);margin:0 auto;flex:1;padding:28px 32px 36px}
+    .header,.footer{width:100%;flex-shrink:0}
+    .menu{max-width:1100px;margin:0 auto;padding:18px 32px}
+    .menu-list{gap:26px}
+    .menu-list a{cursor:pointer}
+    .hero-teks{max-width:650px}
+    .hero h1{color:#fff}
+    .hero-maskot{position:relative;z-index:1}
+    .hero-maskot .ph{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.22)}
+    #belajar .gambar-hitung .fruit-panel{display:flex;align-items:center;justify-content:center;min-width:0;max-width:none;min-height:110px;height:auto;padding:10px 8px;border:0;border-radius:18px;font-size:initial;line-height:1.2}
+    #belajar .gambar-hitung .fruit-panel::before{content:none!important}
+    #belajar .gambar-hitung figure{min-width:0;flex:1}
+    #belajar .fruit-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;max-width:100%}
+    #belajar .fruit-group span{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:clamp(17px,2.5vw,29px);line-height:1.2}
+    #lencana .grid5 .kartu.badge-unlocked{background:#fff4cf;border:3px solid var(--kuning);color:var(--teks)}
+    #lencana .grid5 .kartu.badge-locked{background:#eef1f6;border:3px solid #cfd6e2;color:#9aa5b5}
+    #lencana .grid5 .kartu.badge-locked .ph::before{filter:grayscale(1);opacity:.5}
+    #lencana .grid5 .kartu.badge-unlocked .ph::before{filter:none;opacity:1}
+    .badge-dialog{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,35,55,.55)}
+    .badge-dialog[hidden]{display:none}
+    .badge-dialog-box{position:relative;width:min(440px,100%);padding:28px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 15px 45px rgba(0,0,0,.2)}
+    .badge-dialog-close{position:absolute;right:14px;top:12px;padding:6px 12px}
+    .badge-dialog-icon{font-size:64px;margin:12px 0}
+    .badge-progress-track{height:14px;margin:16px 0;border-radius:20px;background:#e5edf7;overflow:hidden}
+    .badge-progress-track span{display:block;height:100%;width:0;background:var(--hijau);border-radius:20px}
+    .badge-dialog-state{display:block;margin-top:12px}
+    @media(max-width:760px){
+      .menu{align-items:flex-start;gap:14px;flex-direction:column;padding:14px 18px}
+      .menu-list{width:100%;gap:14px;flex-wrap:wrap}
+      .halaman>main{padding:20px 16px 28px}
+      .footer{padding:12px 16px}
+      .belajar-isi,.kuis-isi{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:600px){#belajar .gambar-hitung{gap:3px}#belajar .gambar-hitung .fruit-panel{min-height:82px;padding:6px 3px}#belajar .fruit-group span{font-size:18px}#belajar .operator{font-size:17px}}
+  </style>
+</head>
+<body>
+
+  <!-- BERANDA -->
+  <section class="halaman" id="beranda">
+    <header class="header">
+      <nav class="menu">
+        <a href="#beranda" class="logo">HitungYuk!</a>
+        <ul class="menu-list">
+          <li><a href="#belajar">Topik Hitung</a></li>
+          <li><a href="#kuis">Kuis &amp; Game</a></li>
+          <li><a href="#lencana">Lencana Saya</a></li>
+          <li><a href="#guru">Guru &amp; Ortu</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-teks">
+          <span class="eyebrow">Belajar jadi lebih seru!</span>
+          <h1>Ayo Belajar Berhitung,<br>Bersama HitungYuk!</h1>
+          <p>Hitung buah, kumpulkan bintang, dan jadilah jagoan matematika!</p>
+          <div class="hero-tombol">
+            <a href="#belajar" class="tombol">Mulai Belajar Sekarang</a>
+            <a href="#kuis" class="tombol">Coba Kuis</a>
+          </div>
+        </div>
+        <div class="hero-maskot"><div class="ph" aria-label="Maskot tersenyum"></div></div>
+      </section>
+
+      <section class="pilihan-topik">
+        <h2>Pilih Topik Hitung:</h2>
+        <div class="daftar-topik">
+          <a href="#belajar" class="kartu-topik"><div class="ph">+</div><h3>Penjumlahan 1–10</h3><small>Belajar menambahkan angka</small></a>
+          <a href="#belajar" class="kartu-topik"><div class="ph">+</div><h3>Penjumlahan 11–20</h3><small>Tantangan berikutnya</small></a>
+          <a href="#belajar" class="kartu-topik"><div class="ph">−</div><h3>Pengurangan 1–10</h3><small>Belajar mengurangi angka</small></a>
+          <a href="#belajar" class="kartu-topik"><div class="ph">−</div><h3>Pengurangan 11–20</h3><small>Asah kemampuan berhitung</small></a>
+        </div>
+      </section>
+
+      <section class="kuis-harian">
+        <p>Kuis Hari Ini: Tebak Hasil Hitungan</p>
+        <a href="#kuis" class="tombol">Main</a>
+      </section>
+    </main>
+    <footer class="footer"><p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p><p>&copy; 2026 HitungYuk</p></footer>
+  </section>
+
+  <!-- BELAJAR HITUNG -->
+  <section class="halaman" id="belajar">
+    <header class="header"><nav class="menu"><a href="#beranda" class="logo">HitungYuk!</a><ul class="menu-list"><li><a href="#belajar">Topik Hitung</a></li><li><a href="#kuis">Kuis &amp; Game</a></li><li><a href="#lencana">Lencana Saya</a></li><li><a href="#guru">Guru &amp; Ortu</a></li></ul></nav></header>
+    <main>
+      <div class="baris-atas"><nav class="breadcrumb">Topik &gt; Penjumlahan</nav><div class="label-progres">Progres: 20%</div></div>
+      <h2>Belajar Hitung</h2>
+      <div class="bilah-progres"><div class="isi-progres" style="width:20%"></div></div>
+      <div class="belajar-isi">
+        <article class="kartu-hitung">
+          <div class="gambar-hitung"><figure><div class="ph"></div></figure><span class="operator">+</span><figure><div class="ph"></div></figure><span class="operator">=</span><figure><div class="ph"></div></figure></div>
+          <p class="persamaan"></p><p class="narasi"></p>
+          <div class="kontrol"><button type="button" class="putih">&larr; Sebelumnya</button><button type="button">Dengarkan Suara Hitung</button><button type="button">Selanjutnya &rarr;</button></div>
+        </article>
+        <aside class="daftar-soal"><h3>Daftar Soal</h3><ul><li><button type="button">Soal 1</button></li><li><button type="button">Soal 2</button></li><li><button type="button">Soal 3</button></li><li><button type="button">Soal 4</button></li><li><button type="button">Soal 5</button></li></ul><a href="#kuis" class="tombol">Latihan Topik Ini</a></aside>
+      </div>
+    </main>
+    <footer class="footer"><p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p><p>&copy; 2026 HitungYuk</p></footer>
+  </section>
+
+  <!-- KUIS & GAME -->
+  <section class="halaman" id="kuis">
+    <header class="header"><nav class="menu"><a href="#beranda" class="logo">HitungYuk!</a><ul class="menu-list"><li><a href="#belajar">Topik Hitung</a></li><li><a href="#kuis">Kuis &amp; Game</a></li><li><a href="#lencana">Lencana Saya</a></li><li><a href="#guru">Guru &amp; Ortu</a></li></ul></nav></header>
+    <main>
+      <div class="baris-atas"><nav class="breadcrumb">Kuis &gt; Tebak Hasil</nav><div class="penghitung-bintang">⭐ Bintang: <strong>0</strong></div></div>
+      <h2>Kuis Tebak Hasil</h2><p class="nomor-soal">Soal 1 dari 5</p>
+      <div class="bilah-progres"><div class="isi-progres" style="width:20%"></div></div>
+      <div class="kuis-isi">
+        <article class="kartu-soal"><p class="pertanyaan">Berapakah hasil hitungan ini?</p><div class="gambar-soal">🍎 🍎 🍎</div><div class="pilihan-jawaban"></div></article>
+        <aside class="papan-soal"><h3>Papan Soal</h3><ol class="nomor-soal-list"></ol><div class="umpan-balik" hidden></div><button type="button">Periksa Jawaban</button><button type="button" class="putih">Soal Berikutnya</button></aside>
+      </div>
+    </main>
+    <footer class="footer"><p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p><p>&copy; 2026 HitungYuk</p></footer>
+  </section>
+
+  <!-- LENCANA SAYA -->
+  <section class="halaman" id="lencana">
+    <header class="header"><nav class="menu"><a href="#beranda" class="logo">HitungYuk!</a><ul class="menu-list"><li><a href="#belajar">Topik Hitung</a></li><li><a href="#kuis">Kuis &amp; Game</a></li><li><a href="#lencana">Lencana Saya</a></li><li><a href="#guru">Guru &amp; Ortu</a></li></ul></nav></header>
+    <main>
+      <h2>Lencana Saya</h2>
+      <div class="grid3">
+        <div class="kartu"><div class="ph"></div><b>0</b>Total Bintang</div>
+        <div class="kartu"><div class="ph"></div><b>0</b>Lencana Terkumpul</div>
+        <div class="kartu"><div class="ph"></div><b>0</b>Latihan Selesai</div>
+      </div>
+      <h3 class="sub">Koleksi Lencana</h3>
+      <div class="grid5">
+        <div class="kartu"><div class="ph"></div>Pemula Hebat</div>
+        <div class="kartu"><div class="ph"></div>Bintang Kecil</div>
+        <div class="kartu"><div class="ph"></div>Rajin Berlatih</div>
+        <div class="kartu"><div class="ph"></div>Juara Kuis</div>
+        <div class="kartu"><div class="ph"></div>Jagoan Matematika</div>
+      </div>
+      <h3 class="sub">Riwayat Latihan</h3>
+      <table><thead><tr><th>Latihan</th><th>Topik</th><th>Skor</th></tr></thead><tbody></tbody></table>
+    </main>
+    <footer class="footer"><p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p><p>&copy; 2026 HitungYuk</p></footer>
+  </section>
+
+  <!-- GURU & ORTU -->
+  <section class="halaman" id="guru">
+    <header class="header"><nav class="menu"><a href="#beranda" class="logo">HitungYuk!</a><ul class="menu-list"><li><a href="#belajar">Topik Hitung</a></li><li><a href="#kuis">Kuis &amp; Game</a></li><li><a href="#lencana">Lencana Saya</a></li><li><a href="#guru">Guru &amp; Ortu</a></li></ul></nav></header>
+    <main>
+      <h2>Panduan Belajar</h2>
+      <div class="grid3">
+        <div class="kartu"><div class="ph"></div><h3>Cara Pakai</h3><p>Pilih topik di menu Topik Hitung, lalu pelajari kartu satu per satu bersama anak.</p></div>
+        <div class="kartu"><div class="ph"></div><h3>Urutan Topik</h3><p>Mulai dari penjumlahan 1–10, penjumlahan 11–20, pengurangan 1–10, lalu pengurangan 11–20.</p></div>
+        <div class="kartu"><div class="ph"></div><h3>Tips Menemani</h3><p>Ajak anak menghitung benda sehari-hari dan beri apresiasi pada proses belajarnya.</p></div>
+      </div>
+      <h3 class="sub">Kontak Pengajar</h3>
+      <div class="kontak">
+        <div><p><b>Nama Pengajar:</b> Safira Sahrani</p><p><b>Email:</b> email@contoh.com</p><p><b>No. HP:</b> 08xx-xxxx-xxxx</p></div>
+        <div><input type="text" placeholder="Nama Anda"><textarea rows="4" placeholder="Tulis pesan singkat..."></textarea><button type="button">Kirim Pesan</button></div>
+      </div>
+    </main>
+    <footer class="footer"><p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p><p>&copy; 2026 HitungYuk</p></footer>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
